@@ -83,8 +83,10 @@ internal abstract class NefsItemListBuilder<T>(T header, ILogger logger) : NefsI
 			// by the same amount to point at the right bytes.
 			foreach (var item in items.EnumerateById())
 			{
-				if (item.DataSource is NefsVolumeDataSource volumeDataSource)
+				if (item.Attributes.Volume == 0 && item.DataSource is NefsVolumeDataSource volumeDataSource)
 				{
+					// Only volume 0 is part of the file whose header was found at baseOffset.
+					// Secondary split volumes are separate files and keep their original offsets.
 					volumeDataSource.ShiftOffset(baseOffset);
 				}
 			}
